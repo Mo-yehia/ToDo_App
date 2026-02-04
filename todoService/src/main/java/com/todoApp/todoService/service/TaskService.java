@@ -28,6 +28,12 @@ public class TaskService {
                 .map(taskMapper::toDTO);
     }
 
+    public Page<TaskDTO> getTasksByUserId(Long userId, Pageable pageable) {
+        return taskRepo.findByUserId(userId, pageable)
+                .map(taskMapper::toDTO);
+    }
+
+
     public Optional<TaskDTO> findTaskByTitle(String taskTitle) {
         return taskRepo.findByTitle(taskTitle)
                 .map(taskMapper::toDTO);

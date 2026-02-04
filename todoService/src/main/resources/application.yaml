@@ -3,13 +3,17 @@ spring:
     name: todoService
 
   datasource:
-    url: jdbc:mysql://localhost:3306/todoService_db?useSSL=false&serverTimezone=UTC
+    url: jdbc:mysql://localhost:3306/todoService_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: root
-    password: ""
+    password: "1234"
+
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+
+server:
+  port: 8080

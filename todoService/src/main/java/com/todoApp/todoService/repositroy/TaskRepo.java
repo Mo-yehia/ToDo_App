@@ -12,5 +12,6 @@ import java.util.Optional;
 public interface TaskRepo extends JpaRepository<TaskEntity,Long> {
     Page<TaskEntity> findAll(Pageable pageable);
     Optional<TaskEntity> findByTitle(String title);
+    Page<TaskEntity> findByUserId(Long userId, Pageable pageable);
 
 }

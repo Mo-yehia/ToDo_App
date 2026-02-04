@@ -17,10 +17,21 @@ public class TaskController {
     @Autowired
     private TaskService taskService;
 
+//    @GetMapping
+//    public ResponseEntity<Page<TaskDTO>> getAllTasks(Pageable pageable) {
+//        return ResponseEntity.ok(taskService.getAllTasks(pageable));
+//    }
+
     @GetMapping
-    public ResponseEntity<Page<TaskDTO>> getAllTasks(Pageable pageable) {
-        return ResponseEntity.ok(taskService.getAllTasks(pageable));
+    public ResponseEntity<Page<TaskDTO>> getTasksByUser(
+            @RequestParam Long userId,
+            Pageable pageable
+    ) {
+        return ResponseEntity.ok(
+                taskService.getTasksByUserId(userId, pageable)
+        );
     }
+
 
     @GetMapping("/search")
     public ResponseEntity<Optional<TaskDTO>> getTaskByTitle(@RequestParam String title) {

@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: userService
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/userService_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: "1234"
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+
+server:
+  port: 9090
+
+
+jwt:
+  secretKey: MySuperSecretKeyForJwtThatIsAtLeast32Chars
+  expirationTime: 3600000   # (milliseconds) 1 hour
+
+todoService:
+  url: http://localhost:8080/api/tasks
