@@ -4,7 +4,6 @@ import com.todoApp.todoService.enums.Priority;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 

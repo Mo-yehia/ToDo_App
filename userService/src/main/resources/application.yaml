@@ -17,12 +17,12 @@ spring:
 
 
 server:
-  port: 9090
+  port: 8082
 
 
 jwt:
   secretKey: MySuperSecretKeyForJwtThatIsAtLeast32Chars
   expirationTime: 3600000   # (milliseconds) 1 hour
 
-todoService:
-  url: http://localhost:8080/api/tasks
+#todoService:
+#  url: http://localhost:8082/api/tasks

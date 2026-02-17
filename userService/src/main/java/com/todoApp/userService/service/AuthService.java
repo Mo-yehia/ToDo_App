@@ -1,12 +1,12 @@
 package com.todoApp.userService.service;
 
-import com.todoApp.userService.entity.TokenEntity;
-import com.todoApp.userService.entity.UserEntity;
-import com.todoApp.userService.enums.TokenType;
 import com.todoApp.userService.DTO.request.LoginReq;
 import com.todoApp.userService.DTO.request.RegisterReq;
 import com.todoApp.userService.DTO.response.LoginRes;
 import com.todoApp.userService.DTO.response.RegisterRes;
+import com.todoApp.userService.entity.TokenEntity;
+import com.todoApp.userService.entity.UserEntity;
+import com.todoApp.userService.enums.TokenType;
 import com.todoApp.userService.repository.TokenRepo;
 import com.todoApp.userService.repository.UserRepo;
 import lombok.RequiredArgsConstructor;
@@ -51,8 +51,8 @@ public class AuthService {
                 .build();
 
         UserEntity savedUser = userRepo.save(user);
-        Map<String , Object> extraClaims = new HashMap<>();
-        String jwtToken = jwtService.createToken(user , extraClaims);
+        Map<String, Object> extraClaims = new HashMap<>();
+        String jwtToken = jwtService.createToken(user, extraClaims);
         saveUserToken(savedUser, jwtToken);
         return new RegisterRes(jwtToken);
     }
@@ -63,26 +63,19 @@ public class AuthService {
         );
 
         UserEntity existUser = userRepo.findUserByUsername(loginReq.getUsername()).orElseThrow();
-        Map<String , Object> extraClaims = new HashMap<>();
-        String jwtToken = jwtService.createToken(existUser , extraClaims);
+        Map<String, Object> extraClaims = new HashMap<>();
+        String jwtToken = jwtService.createToken(existUser, extraClaims);
         saveUserToken(existUser, jwtToken);
         return new LoginRes(jwtToken);
     }
 
     public UserEntity getAuthenticatedUser(String authHeader) {
         String token = authHeader.substring(7);
-        String username = jwtService.extractUsername(token);
 
-        return userRepo.findUserByUsername(username)
+        Long userId = Long.parseLong(jwtService.extractUserId(token));
+        return userRepo.findById(userId)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
     }
 
-    public boolean deleteUserById(Long id) {
-        if (userRepo.existsById(id)) {
-            userRepo.deleteById(id);
-            return true;
-        } else {
-            return false;
-        }
-    }
 }

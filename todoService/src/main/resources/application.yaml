@@ -15,5 +15,12 @@ spring:
       hibernate:
         format_sql: true
 
+
+jwt:
+  secretKey: MySuperSecretKeyForJwtThatIsAtLeast32Chars
+#  expirationTime: 3600000   # (milliseconds) 1 hour
+
+
 server:
-  port: 8080
+  port: 8083
+

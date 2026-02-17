@@ -28,15 +28,19 @@ public class JwtService {
         this.expirationTime = expiration;
     }
 
-    public String createToken(UserEntity user, Map<String, Object> extraClaims) {
-        return Jwts.builder()
-                .setClaims(extraClaims)
-                .setSubject(user.getUsername())
-                .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + expirationTime))
-                .signWith(secretKey ,SignatureAlgorithm.HS256 )
-                .compact();
-    }
+public String createToken(UserEntity user, Map<String, Object> extraClaims) {
+
+    return Jwts.builder()
+            .setClaims(extraClaims)
+            .setSubject(user.getId().toString())   // ✅ userId
+            .claim("username", user.getUsername()) // optional
+            .claim("role", user.getRole())         // لو عندك roles
+            .setIssuedAt(new Date(System.currentTimeMillis()))
+            .setExpiration(new Date(System.currentTimeMillis() + expirationTime))
+            .signWith(secretKey, SignatureAlgorithm.HS256)
+            .compact();
+}
+
 
     private Claims parseJwtClaims(String token) {
         return Jwts.parserBuilder()
@@ -52,8 +56,12 @@ public class JwtService {
     }
 
     public String extractUsername(String token) {
+        return resolveClaims(token).get("username", String.class);
+    }
+    public String extractUserId(String token) {
         return resolveClaims(token).getSubject();
     }
+
 
     public boolean isTokenExpired(Date expirationDate) {
         return expirationDate.before(new Date());
@@ -62,13 +70,13 @@ public class JwtService {
     public boolean isTokenValid(String accessToken , UserDetails userDetails) {
         String username = userDetails.getUsername();
         Claims claims = parseJwtClaims(accessToken);
-        return username.equals(claims.getSubject()) && !isTokenExpired(claims.getExpiration());
+        return username.equals(claims.get("username", String.class)) && !isTokenExpired(claims.getExpiration());
     }
 
 
     @SuppressWarnings("unchecked")
     private List<String> getRoles(Claims claims) {
-        return (List<String>) claims.get("roles");
+        return (List<String>) claims.get("role");
     }
 
 }
