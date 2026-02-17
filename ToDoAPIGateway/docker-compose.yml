@@ -26,3 +26,6 @@ services:
 
 volumes:
   mysql_data:
+
+#sudo docker-compose up -d
+#sudo docker-compose down -v
